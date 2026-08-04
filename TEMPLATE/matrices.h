@@ -42,7 +42,7 @@ vector<vector<uint16_t>> col(n, vector<uint16_t>(m * chain, 0));
 
 // Utility methods
 
-int round(double d) {
+int iround(double d) {
   return floor(d + 0.5);
 }
 
