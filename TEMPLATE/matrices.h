@@ -42,6 +42,10 @@ vector<vector<uint16_t>> col(n, vector<uint16_t>(m * chain, 0));
 
 // Utility methods
 
+int round(double d) {
+  return floor(d + 0.5);
+}
+
 void dispstats() {
   Serial.printf("Total heap: %d", ESP.getHeapSize());
   Serial.printf("Free heap: %d", ESP.getFreeHeap());
