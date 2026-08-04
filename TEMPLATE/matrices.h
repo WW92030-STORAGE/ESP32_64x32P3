@@ -84,6 +84,29 @@ uint16_t protogenfullhue() { // Random color with full saturation and value
   }
 }
 
+// Generate a full hue color based on a 256*6 period index
+uint16_t fullhue(int index) {
+  int red = 0;
+  int green = 0;
+  int blue = 0;
+  int partition = index & 255;
+  int pos = index>>8;
+  switch (pos) {
+    case 0:
+      return matrixpanel->color565(255, partition, 0);
+    case 1:
+      return matrixpanel->color565(255 - partition, 255, 0);
+    case 2:
+      return matrixpanel->color565(0, 255, partition);
+    case 3:
+      return matrixpanel->color565(0, 255 - partition, 255);
+    case 4:
+      return matrixpanel->color565(partition, 0, 255);
+    default:
+      return matrixpanel->color565(255, 255 - partition, 0);
+  }
+}
+
 uint16_t hex565(int x) {
   // cout << x << " = [" << (x>>16) % (1<<8) << " " << (x>>8) % (1<<8) << " " << x % (1<<8) << "]\n";
   return matrixpanel->color565((x>>16) % (1<<8), (x>>8) % (1<<8), x % (1<<8));
