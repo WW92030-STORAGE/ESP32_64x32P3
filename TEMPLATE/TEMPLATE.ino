@@ -17,10 +17,13 @@ vector<vector<vector<bool>>> animation{grid0, grid1, grid2, grid3, grid4, grid5,
 #define EEPROM_SIZE 1
 uint8_t flashbyte = 0;
 
+// The number of MODES is one more than the number of slides in total -- you have one default face slide and (MODES) custom slides which you flip through by rebooting.
+constexpr int MODES = 1;
+
 void eeprom_setup() {
   EEPROM.begin(EEPROM_SIZE);
   flashbyte = EEPROM.read(0);
-  EEPROM.write(0, (flashbyte != 0) ? 0 : 127);
+  EEPROM.write(0, (flashbyte + 1) % (MODES + 1));
   EEPROM.commit();
 }
 
