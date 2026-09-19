@@ -41,6 +41,8 @@ void setup() {
   eeprom_setup();
   matrixsetup();
   disp(grid0);
+
+  // BEGIN PROJECT SETUP
 }
 
 int blinkdelay = 0;
@@ -74,5 +76,7 @@ void loop() {
     anim_loop(matrixpanel->color565(255, 255, 255));
     return;
   }
+  // PROJECT LOOP HERE
+  // if (flashbyte == 1) { ... return; }
   anim_loop(matrixpanel->color565(255, 0, 0));
 }
