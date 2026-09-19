@@ -84,7 +84,7 @@ uint16_t protogenfullhue() { // Random color with full saturation and value
     case 4:
       return matrixpanel->color565(partition, 0, 255);
     default:
-      return matrixpanel->color565(255, 255 - partition, 0);
+      return matrixpanel->color565(255, 0, 255 - partition);
   }
 }
 
@@ -107,7 +107,7 @@ uint16_t fullhue(int index) {
     case 4:
       return matrixpanel->color565(partition, 0, 255);
     default:
-      return matrixpanel->color565(255, 255 - partition, 0);
+      return matrixpanel->color565(255, 0, 255 - partition);
   }
 }
 
