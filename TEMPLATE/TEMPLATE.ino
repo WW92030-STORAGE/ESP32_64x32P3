@@ -31,6 +31,12 @@ void eeprom_setup() {
 
 SET_LOOP_TASK_STACK_SIZE(16*1024);
 
+// BEGIN PROJECT VARIABLES
+
+
+
+// END PROJECT VARIABLES
+
 void setup() {
   eeprom_setup();
   matrixsetup();
