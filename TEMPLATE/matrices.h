@@ -62,6 +62,8 @@ double runif(double a, double b) { // Random uniform [a, b)
   return (rng() * (b - a)) + a;
 }
 
+// BEGIN COLOR UTILS
+
 uint16_t protogen() { // Random hex color
   return matrixpanel->color565((int)runif(0, 256), (int)runif(0, 256), (int)runif(0, 256));
 }
@@ -122,6 +124,21 @@ uint16_t spectrum(int hour) {
   uint16_t hrs[12] = {hex565(0xFF0000), hex565(0xFF8000), hex565(0xFFFF00), hex565(0x80FF00), hex565(0x00FF00), hex565(0x00FF80), hex565(0x00FFFF), hex565(0x0080FF), hex565(0x0000FF), hex565(0x8000FF), hex565(0xFF00FF), hex565(0xFF0080)};
   return hrs[hour];
 }
+
+uint16_t scale565(uint16_t color, double sc) {
+  if (sc < 0) sc = 0;
+  if (sc > 1) sc = 1;
+  int r = (color>>11);
+  int g = (color>>5) & 63;
+  int b = color & 31;
+
+  r = r * sc;
+  g = g * sc;
+  b = b * sc;
+  return (r<<11) | (g<<5) | b;
+}
+
+// END COLOR UTILS
 
 // Displaying Outputs
 
