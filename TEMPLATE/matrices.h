@@ -40,10 +40,17 @@ MatrixPanel_I2S_DMA *matrixpanel = nullptr;
 
 vector<vector<uint16_t>> col(n, vector<uint16_t>(m * chain, 0));
 
-// Utility methods
+// BEGIN MISC UTILS
 
 int iround(double d) {
   return floor(d + 0.5);
+}
+
+int iclamp(int x, int a, int b) {
+  if (a > b) return iclamp(x, b, a);
+  if (x < a) return a;
+  if (x > b) return b;
+  return x;
 }
 
 void dispstats() {
@@ -61,6 +68,20 @@ double rng() { // Random uniform distribution
 double runif(double a, double b) { // Random uniform [a, b)
   return (rng() * (b - a)) + a;
 }
+
+// Return a sub-region of a 2d vector
+template <typename T>
+std::vector<std::vector<T>> vectorRect(const std::vector<std::vector<T>>& input, int x1, int y1, int x2, int y2) {
+  std::vector<std::vector<T>> res;
+  for (int x = x1; x <= x2 && x < input.size(); x++) {
+    std::vector<T> row;
+    for (int y = y1; y <= y2 && y < input[x].size(); y++) row.push_back(input[x][y]);
+    res.push_back(row);
+  }
+  return res;
+}
+
+// END MISC UTILS
 
 // BEGIN COLOR UTILS
 
@@ -125,8 +146,9 @@ uint16_t spectrum(int hour) {
   return hrs[hour];
 }
 
-std::vector<uint16_t> simpleRainbow() {
-  return std::vector<uint16_t>({hex565(0xFF0000), hex565(0xFFFF00), hex565(0x00FF00), hex565(0x00FFFF), hex565(0x0000FF), hex565(0xFF00FF), hex565(0x000000), hex565(0xFFFFFF)});
+std::vector<uint16_t> simpleRainbow(bool huesFirst = false) {
+  if (huesFirst) return std::vector<uint16_t>({hex565(0xFF0000), hex565(0xFFFF00), hex565(0x00FF00), hex565(0x00FFFF), hex565(0x0000FF), hex565(0xFF00FF), hex565(0x000000), hex565(0xFFFFFF)});
+  return std::vector<uint16_t>({hex565(0x000000), hex565(0xFFFFFF), hex565(0xFF0000), hex565(0xFFFF00), hex565(0x00FF00), hex565(0x00FFFF), hex565(0x0000FF), hex565(0xFF00FF)});
 }
 
 uint16_t scale565(uint16_t color, double sc) {
