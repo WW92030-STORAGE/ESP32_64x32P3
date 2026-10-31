@@ -125,6 +125,10 @@ uint16_t spectrum(int hour) {
   return hrs[hour];
 }
 
+std::vector<uint16_t> simpleRainbow() {
+  return std::vector<uint16_t>({hex565(0xFF0000), hex565(0xFFFF00), hex565(0x00FF00), hex565(0x00FFFF), hex565(0x0000FF), hex565(0xFF00FF), hex565(0x000000), hex565(0xFFFFFF)});
+}
+
 uint16_t scale565(uint16_t color, double sc) {
   if (sc < 0) sc = 0;
   if (sc > 1) sc = 1;
