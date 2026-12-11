@@ -139,6 +139,11 @@ uint16_t hex565(uint32_t x) {
   return matrixpanel->color565((x>>16) & 255, (x>>8) & 255, x & 255);
 }
 
+// largest to smallest: RGBA
+uint16_t rgba2hex565(uint32_t x) {
+  return matrixpanel->color565(x>>24, (x>>16) & 255, (x>>8) & 255);
+}
+
 uint16_t spectrum(int hour) {
   while (hour < 0) hour += 12;
   hour %= 12;
