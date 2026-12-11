@@ -134,9 +134,9 @@ uint16_t fullhue(int index) {
   }
 }
 
-uint16_t hex565(int x) {
+uint16_t hex565(uint32_t x) {
   // cout << x << " = [" << (x>>16) % (1<<8) << " " << (x>>8) % (1<<8) << " " << x % (1<<8) << "]\n";
-  return matrixpanel->color565((x>>16) % (1<<8), (x>>8) % (1<<8), x % (1<<8));
+  return matrixpanel->color565((x>>16) & 255, (x>>8) & 255, x & 255);
 }
 
 uint16_t spectrum(int hour) {
